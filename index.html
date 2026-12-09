@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>國美德杰・美德市｜東昇空調三級方案選配</title>
+<meta name="description" content="依戶別與樓層選擇舒適宅、好空氣宅、全效健康宅，查看設備配置、平面圖、現場照片與含稅總價。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <img id="heroImage" alt="美德市建案外觀">
+  <div class="hero-shade"></div>
+  <div class="hero-inner">
+    <div class="hero-top"><span>冷氣配置提案</span><strong>東昇空調有限公司</strong></div>
+    <p class="eyebrow">住戶專屬選配</p>
+    <h1>國美德杰<br>美德市</h1>
+    <p class="hero-sub">依您的戶別與樓層，一層一層升級<br>舒適宅 → 好空氣宅 → 全效健康宅</p>
+    <div class="hero-meta">
+      <div><small>建案位置</small><b>新北市土城區忠承路</b></div>
+      <div><small>建築規模</small><b>地上19層・288戶</b></div>
+      <div><small>建築設計</small><b>李祖原建築師事務所</b></div>
+      <div><small>價格口徑</small><b>設備＋安裝含稅</b></div>
+      <a class="case-link" href="#cases"><small>精湛手藝</small><b>東昇實績案例 ›</b></a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="selector card" aria-label="方案選擇">
+  <div class="section-title"><span>選配</span><h2>先選您的戶別與樓層</h2></div>
+  <div class="form-grid">
+    <label>戶別<select id="unitSelect"></select></label>
+    <label>樓層<select id="floorSelect"></select></label>
+    <label>室內機型式<select id="typeSelect"><option value="wall">A 壁掛式</option><option value="duct">B 吊隱式</option></select></label>
+  </div>
+  <div class="tier-grid" id="tierGrid">
+    <button type="button" data-tier="comfort"><small>第一級</small><strong>舒適宅</strong><span>冷氣</span><b data-price="comfort"></b></button>
+    <button type="button" data-tier="good"><small>第二級升級</small><strong>好空氣宅</strong><span>冷氣＋全熱交換</span><b data-price="good"></b></button>
+    <button type="button" data-tier="full"><small>第三級升級</small><strong>全效健康宅</strong><span>冷氣＋全熱＋全室除濕</span><b data-price="full"></b></button>
+  </div>
+  <div class="option-grid">
+    <fieldset id="ervField"><legend>全熱交換機二選一</legend><div id="ervOptions"></div></fieldset>
+    <fieldset id="dehumField"><legend>吊隱除濕機二選一</legend><div id="dehumOptions"></div></fieldset>
+  </div>
+</section>
+
+<section class="card">
+  <div class="section-title"><span>01</span><h2>配置重點</h2></div>
+  <div class="summary-grid">
+    <article><small>室外機・建商附贈</small><strong id="outdoorModel"></strong><p id="outdoorNote"></p></article>
+    <article><small>室內機</small><strong id="indoorSummary"></strong><p id="indoorNote"></p></article>
+    <article class="total-card"><small>設備＋安裝合計（含稅）</small><strong id="totalPrice"></strong><p id="totalNote"></p></article>
+  </div>
+  <div class="upgrade-line" id="upgradeLine"></div>
+</section>
+
+<section class="card">
+  <div class="section-title"><span>02</span><h2>配置平面圖</h2></div>
+  <div class="plan-layout">
+    <figure class="plan"><img id="cadImage" alt="戶型配置平面圖"><figcaption id="cadCaption"></figcaption></figure>
+    <div><ol class="legend" id="legend"></ol><div class="note">設備吊掛位置以建商原設計規劃位置為主；實際施工範圍依現場確認與正式合約為準。</div></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="section-title"><span>03</span><h2>各空間安裝位置（現場勘查）</h2></div>
+  <p class="muted" id="photoNote"></p>
+  <div class="photo-grid" id="photoGrid"></div>
+</section>
+
+<section class="card">
+  <div class="section-title"><span>04</span><h2>設備與費用明細</h2></div>
+  <div class="table-wrap"><table><thead><tr><th>編號</th><th>位置</th><th>型號</th><th>能力／說明</th><th>數量</th><th>設備提供</th></tr></thead><tbody id="equipmentRows"></tbody></table></div>
+  <div class="fee-box" id="feeBox"></div>
+</section>
+
+<section class="card">
+  <div class="section-title"><span>05</span><h2>現場現況與施工注意事項</h2></div>
+  <div class="site-grid" id="siteGrid"></div>
+  <ol class="notes">
+    <li>室內為裝修前狀態，冷媒管、排水管將配合室內裝修天花板施作；建議於天花板封板前完成配管，請告知裝修廠商施工時程，以便雙方協調進場。</li>
+    <li>室內機安裝高度與確切位置，以裝修完成面（天花板高度、櫃體位置）為準，進場前再與客戶／裝修廠商現場確認。</li>
+    <li>室外機為建商附贈，保固依建商交屋條件；室內機、全熱交換機、除濕機與安裝依所選方案及正式合約為準。</li>
+  </ol>
+</section>
+
+<section class="card" id="cases"><p><a class="back-link" href="#top">← 返回選配方案</a></p>
+  <div class="section-title"><span>實績</span><h2>東昇實績案例照片</h2></div>
+  <p class="muted">東昇空調現場施作照片輯，點照片可放大查看。</p>
+  <div id="caseGrid"></div>
+</section>
+
+<section class="card reserve">
+  <div class="section-title"><span>預約</span><h2>產生我的選配摘要</h2></div>
+  <div class="confirm-box" id="confirmBox"></div>
+  <div class="form-grid two">
+    <label>姓名（必填）<input id="customerName" autocomplete="name" required placeholder="請輸入真實姓名"></label>
+    <label>聯絡電話（必填）<input id="customerPhone" autocomplete="tel" inputmode="tel" required placeholder="請輸入真實電話"></label>
+  </div>
+  <textarea id="summaryText" rows="7" readonly></textarea>
+  <div class="actions"><button id="previewButton" type="button">預覽報價單</button><button id="downloadButton" type="button" class="secondary">下載報價單</button><a id="lineButton" href="https://line.me/R/ti/p/@ts520">加入官方 LINE @ts520</a></div>
+  <div class="quote-preview" id="quotePreview" hidden><h3>報價單預覽</h3><div id="quotePreviewText"></div><div id="quoteImageWrap" hidden><p><b>提醒：請長按圖片儲存到相簿，回簽後上傳官方 LINE。</b> <a id="quoteDownloadLink" href="#" download>點此下載報價單圖片</a></p><img id="quoteImage" alt="報價單圖片" style="width:100%"></div></div>
+  <p class="muted" id="copyStatus" role="status"></p>
+</section>
+</main>
+
+<footer>
+  <div><small>如有任何問題，歡迎與我們聯繫</small><strong>東昇空調有限公司</strong></div>
+  <div>聯絡人：曾健瑋 Kevin　｜　行動電話 <a href="tel:0989075100">0989-075-100</a><br>地址：臺北市萬華區萬大路85巷13號</div>
+</footer>
+<p class="fineprint">本頁依裝修平面圖及現場勘查照片製作，實際施工位置以現場確認為準；金額以正式報價單為依據。</p>
+<script src="assets.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

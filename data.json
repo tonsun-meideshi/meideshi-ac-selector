@@ -1,0 +1,34 @@
+{
+  "project": {
+    "name": "國美德杰・美德市",
+    "location": "新北市土城區忠承路",
+    "scale": "地上19層・288戶",
+    "architect": "李祖原建築師事務所",
+    "company": "東昇空調有限公司",
+    "contactName": "曾健瑋 Kevin",
+    "contactPhone": "0989-075-100",
+    "address": "臺北市萬華區萬大路85巷13號"
+  },
+  "units": {
+    "large": ["A1","A5","A6","A9","B1","B5","B6","B9"],
+    "small": ["A2","A3","A7","A8","B2","B3","B7","B8"]
+  },
+  "pricing": {
+    "large2_18": {"equipment": {"wall": 68000, "duct": 74400}, "installation": {"wall": 76000, "duct": 100500}},
+    "large19": {"equipment": {"wall": 70400, "duct": 77900}, "installation": {"wall": 76000, "duct": 100500}},
+    "small": {"equipment": {"wall": 49000, "duct": 49800}, "installation": {"wall": 52500, "duct": 71400}}
+  },
+  "ventilation": {"erv": {"large": "4出1迴", "small": "3出1迴"}, "dehumidifier": "1出1迴"},
+  "upgrades": {
+    "goodAir": {"large": {"equipment": 28000, "installation": 25200}, "small": {"equipment": 28000, "installation": 20200}},
+    "fullHealth": {"equipment": 28000, "installation": 7600}
+  },
+  "ervOptions": [
+    {"id": "hitachi", "name": "日立 KPI-152Y", "note": "150 m³/h級，與冷氣同品牌，售後窗口單一"},
+    {"id": "delta", "name": "台達電 VEB150AT3", "note": "150風量級，PM2.5直流變頻全熱交換機"}
+  ],
+  "dehumidifierOptions": [
+    {"id": "hitachi", "name": "日立 RDI-360DX", "note": "吊隱型18 L／日，與冷氣同品牌，售後窗口單一"},
+    {"id": "panasonic", "name": "國際牌 F-YD36LX", "note": "吊隱型18 L／日，nanoe™ X＋IoT智慧控制"}
+  ]
+}
