@@ -6,6 +6,8 @@ const DATA={
  dehum:[{id:'hitachi',name:'日立 RDI-360DX',note:'吊隱型18 L／日，與冷氣同品牌，售後窗口單一'},{id:'panasonic',name:'國際牌 F-YD36LX',note:'吊隱型18 L／日，nanoe™ X＋IoT智慧控制'}]
 };
 const state={unit:'A2',floor:9,type:'wall',tier:'comfort',erv:'hitachi',dehum:'hitachi'};
+let quoteOrderNo='',downloadCount=0;
+function clearQuote(){quoteOrderNo='';const p=document.getElementById('quotePreview');if(p)p.hidden=true;const w=document.getElementById('quoteImageWrap');if(w)w.hidden=true;const img=document.getElementById('quoteImage');if(img)img.removeAttribute('src');const link=document.getElementById('quoteDownloadLink');if(link){link.href='#';link.removeAttribute('download')}const t=document.getElementById('quotePreviewText');if(t)t.innerHTML='';const st=document.getElementById('copyStatus');if(st)st.textContent=''}
 const $=id=>document.getElementById(id);
 const money=n=>'NT$ '+n.toLocaleString('zh-TW');
 const assets=window.MEIDESHI_ASSETS||{};
@@ -20,29 +22,29 @@ function calc(tier=state.tier){
  return{equipment,installation,total:equipment+installation};
 }
 function config(){
- const cat=category(),prefix=state.type==='wall'?'RAS':'RAD',typeName=state.type==='wall'?'壁掛式':'吊隱式';
+ const cat=category(),prefix=state.type==='wall'?'RAS':'RAD',suffix=state.type==='wall'?'YSP1':'NJP1',typeName=state.type==='wall'?'壁掛式':'吊隱式';const model=n=>`${prefix}-${n}${suffix}`;
  if(cat==='large'){
   const living=state.floor===19?90:81,outdoor=state.floor===19?'RAM-108＋RAM-50':'RAM-93＋RAM-50';
-  return{cat,typeName,outdoor,outdoorNote:'置於陽台預留位置，建商附贈，不另計費。',indoor:`${living} / 28 / 22 / 22`,indoorNote:`客餐廳 ${prefix}-${living}、主臥 ${prefix}-28、臥室一 ${prefix}-22、臥室二 ${prefix}-22，${typeName}。`,rooms:[
+  return{cat,typeName,outdoor,outdoorNote:'置於陽台預留位置，建商附贈，不另計費。',indoor:`${model(living)} / ${model(28)} / ${model(22)} / ${model(22)}`,indoorNote:`客餐廳 ${model(living)}、主臥 ${model(28)}、臥室一 ${model(22)}、臥室二 ${model(22)}，${typeName}。`,rooms:[
    {n:0,place:'陽台',model:outdoor,cap:'室外機',note:'建商附贈，置於陽台既有預留位置',photo:'large-balcony',provided:'建商附贈'},
-   {n:1,place:'客餐廳',model:`${prefix}-${living}`,cap:`${(living/10).toFixed(1)} kW`,note:'依建商原設計規劃位置安裝',photo:'large-living',provided:'客戶購置'},
-   {n:2,place:'主臥室',model:`${prefix}-28`,cap:'2.8 kW',note:'依建商原設計規劃位置安裝',photo:'large-master',provided:'客戶購置'},
-   {n:3,place:'臥室一',model:`${prefix}-22`,cap:'2.2 kW',note:'依建商原設計規劃位置安裝',photo:'large-bedroom1',provided:'客戶購置'},
-   {n:4,place:'臥室二',model:`${prefix}-22`,cap:'2.2 kW',note:'依建商原設計規劃位置安裝',photo:'large-bedroom2',provided:'客戶購置'}]};
+   {n:1,place:'客餐廳',model:model(living),cap:`${(living/10).toFixed(1)} kW`,note:'依建商原設計規劃位置安裝',photo:'large-living',provided:'客戶購置'},
+   {n:2,place:'主臥室',model:model(28),cap:'2.8 kW',note:'依建商原設計規劃位置安裝',photo:'large-master',provided:'客戶購置'},
+   {n:3,place:'臥室一',model:model(22),cap:'2.2 kW',note:'依建商原設計規劃位置安裝',photo:'large-bedroom1',provided:'客戶購置'},
+   {n:4,place:'臥室二',model:model(22),cap:'2.2 kW',note:'依建商原設計規劃位置安裝',photo:'large-bedroom2',provided:'客戶購置'}]};
  }
- return{cat,typeName,outdoor:'RAM-93',outdoorNote:'置於陽台預留位置，1台帶3台室內機，建商附贈，不另計費。',indoor:'50 / 36 / 22',indoorNote:`客廳 ${prefix}-50、主臥 ${prefix}-36、臥室 ${prefix}-22，${typeName}。`,rooms:[
+ return{cat,typeName,outdoor:'RAM-93',outdoorNote:'置於陽台預留位置，1台帶3台室內機，建商附贈，不另計費。',indoor:`${model(50)} / ${model(36)} / ${model(22)}`,indoorNote:`客廳 ${model(50)}、主臥 ${model(36)}、臥室 ${model(22)}，${typeName}。`,rooms:[
   {n:0,place:'陽台',model:'RAM-93',cap:'室外機',note:'建商附贈，置於陽台既有預留位置',photo:'small-balcony',provided:'建商附贈'},
-  {n:1,place:'客廳',model:`${prefix}-50`,cap:'5.0 kW',note:'依建商原設計規劃位置安裝',photo:'small-living',provided:'客戶購置'},
-  {n:2,place:'主臥室',model:`${prefix}-36`,cap:'3.6 kW',note:'依建商原設計規劃位置安裝',photo:'small-master',provided:'客戶購置'},
-  {n:3,place:'臥室',model:`${prefix}-22`,cap:'2.2 kW',note:'依建商原設計規劃位置安裝',photo:'small-bedroom',provided:'客戶購置'}]};
+  {n:1,place:'客廳',model:model(50),cap:'5.0 kW',note:'依建商原設計規劃位置安裝',photo:'small-living',provided:'客戶購置'},
+  {n:2,place:'主臥室',model:model(36),cap:'3.6 kW',note:'依建商原設計規劃位置安裝',photo:'small-master',provided:'客戶購置'},
+  {n:3,place:'臥室',model:model(22),cap:'2.2 kW',note:'依建商原設計規劃位置安裝',photo:'small-bedroom',provided:'客戶購置'}]};
 }
 function selected(list,id){return list.find(x=>x.id===id)}
 function tierName(){return{comfort:'舒適宅',good:'好空氣宅',full:'全效健康宅'}[state.tier]}
 function renderOptions(){
  $('ervOptions').innerHTML=DATA.erv.map(x=>`<label class="choice"><input type="radio" name="erv" value="${x.id}" ${state.erv===x.id?'checked':''}><span>${x.name}<small>${x.note}</small></span></label>`).join('');
  $('dehumOptions').innerHTML=DATA.dehum.map(x=>`<label class="choice"><input type="radio" name="dehum" value="${x.id}" ${state.dehum===x.id?'checked':''}><span>${x.name}<small>${x.note}</small></span></label>`).join('');
- document.querySelectorAll('input[name=erv]').forEach(e=>e.onchange=()=>{state.erv=e.value;render()});
- document.querySelectorAll('input[name=dehum]').forEach(e=>e.onchange=()=>{state.dehum=e.value;render()});
+ document.querySelectorAll('input[name=erv]').forEach(e=>e.onchange=()=>{state.erv=e.value;clearQuote();render()});
+ document.querySelectorAll('input[name=dehum]').forEach(e=>e.onchange=()=>{state.dehum=e.value;clearQuote();render()});
 }
 function render(){
  const cfg=config(),price=calc(),comfort=calc('comfort'),good=calc('good'),full=calc('full');
@@ -88,10 +90,10 @@ function init(){
  const units=[...DATA.units.large,...DATA.units.small].sort();
  $('unitSelect').innerHTML=units.map(u=>`<option ${u===state.unit?'selected':''}>${u}</option>`).join('');
  $('floorSelect').innerHTML=Array.from({length:18},(_,i)=>i+2).map(f=>`<option value="${f}" ${f===state.floor?'selected':''}>${f}F</option>`).join('');
- $('unitSelect').onchange=e=>{state.unit=e.target.value;render()};
- $('floorSelect').onchange=e=>{state.floor=+e.target.value;render()};
- $('typeSelect').onchange=e=>{state.type=e.target.value;render()};
- document.querySelectorAll('#tierGrid button').forEach(b=>b.onclick=()=>{state.tier=b.dataset.tier;render()});
+ $('unitSelect').onchange=e=>{state.unit=e.target.value;clearQuote();render()};
+ $('floorSelect').onchange=e=>{state.floor=+e.target.value;clearQuote();render()};
+ $('typeSelect').onchange=e=>{state.type=e.target.value;clearQuote();render()};
+ document.querySelectorAll('#tierGrid button').forEach(b=>b.onclick=()=>{state.tier=b.dataset.tier;clearQuote();render()});
  const caseGroups=[
   {title:'嘉潤青翠｜現場施作照片輯',date:'2025-05-25',key:'jiarun',pages:[2,3,4,5,6,7,8]},
   {title:'信義文華（VRV）｜現場施作照片輯',date:'2025-07-12',key:'xinyi',pages:[2,3,4,5,6,7,8]}
@@ -99,10 +101,9 @@ function init(){
  $('caseGrid').innerHTML=caseGroups.map(g=>`<div class="case-group"><h3>${g.title}</h3><p>${g.date}｜東昇空調／巨全科技</p><div class="case-grid">${g.pages.map(n=>`<figure><a href="${assets[`case-${g.key}-${n}`]||''}" target="_blank" rel="noopener"><img src="${assets[`case-${g.key}-${n}`]||''}" alt="${g.title}第${n-1}頁"></a><figcaption>${g.title}・${n-1}</figcaption></figure>`).join('')}</div></div>`).join('');
  $('customerName').oninput=render;$('customerPhone').oninput=render;
  function validCustomer(){const name=$('customerName').value.trim(),phone=$('customerPhone').value.replace(/\D/g,'');if(name.length<2){$('copyStatus').textContent='請填入真實姓名後再預覽／下載報價單。';$('customerName').focus();return false}if(phone.length<9){$('copyStatus').textContent='請填入真實聯絡電話後再預覽／下載報價單。';$('customerPhone').focus();return false}return true}
- let quoteOrderNo='';
  function quoteHtml(withSign){const cfg=config(),price=calc(),name=$('customerName').value.trim()||'（待填）',phone=$('customerPhone').value.trim()||'（待填）';const now=new Date(),roc=now.getFullYear()-1911,mm=String(now.getMonth()+1).padStart(2,'0'),dd=String(now.getDate()).padStart(2,'0');const deposit=price.equipment+price.installation/2,tail=price.installation/2;let items=cfg.rooms.map(r=>`<tr><td>${r.place}｜${r.model} ${r.cap}</td><td>1</td><td>台</td><td>${r.provided}</td></tr>`).join('');if(state.tier!=='comfort')items+=`<tr><td>全熱交換機｜${selected(DATA.erv,state.erv).name}（施作：${cfg.cat==='large'?'4出1迴':'3出1迴'}）</td><td>1</td><td>台</td><td>客戶購置</td></tr>`;if(state.tier==='full')items+=`<tr><td>吊隱式除濕機｜${selected(DATA.dehum,state.dehum).name}（施作：1出1迴）</td><td>1</td><td>台</td><td>客戶購置</td></tr>`;return `<div class="quote-doc"><p><b>東昇空調有限公司　巨金科技興業股份有限公司</b></p><h2>報價單</h2><p>電話：02-2338-1338<br>地址：新北市中和區橋和路118號</p><p>客戶名稱：${name}-${state.unit}-${state.floor}F　客戶電話：${phone}<br>地址：236新北市土城區忠承路　報價日期：${roc}.${mm}.${dd}<br>報價單號：${quoteOrderNo||'下載時產生'}<br>工程名稱：國美德杰・美德市 ${tierName()}（${cfg.typeName}）空調設備及安裝工程報價</p><table><thead><tr><th>品名規格</th><th>數量</th><th>單位</th><th>附註</th></tr></thead><tbody>${items}<tr><td>設備小計（含稅）</td><td colspan="2"></td><td class="num">${money(price.equipment)}</td></tr><tr><td>安裝工程（含稅）</td><td colspan="2"></td><td class="num">${money(price.installation)}</td></tr><tr class="total"><td>新台幣金額（含稅）</td><td colspan="2"></td><td class="num">${money(price.total)} 元整</td></tr></tbody></table><p><b>付款辦法：</b>訂金為設備全款及50%工程款計NT$${deposit.toLocaleString('zh-TW')}元，完工後支付剩餘50%工程尾款NT$${tail.toLocaleString('zh-TW')}元（完工後5天內匯款）。<br>如5天內未驗收，視同驗收完成，甲方需支付尾款，工程保固起算1年（包含冷氣施工造成漏水、冷媒管、排水等問題）。</p><p>銀行：華南銀行雙園分行 008-1223<br>戶名：東昇空調有限公司　帳號：122-10-0108985<br>匯款後請來電／訊息告知您的帳號末五碼，以利對帳作業，謝謝！</p><p>報價窗口：林廉凱（東昇Peter）　連絡電話：0920-570570　電子信箱：peterkai@tonsun.com.tw</p><p>※估價單有效期限，自報價日起15天後自然作廢。<br>※設備吊掛位置以建商原設計規劃位置為主，實際施工範圍依現場確認與正式合約為準。<br>※以上報價如蒙同意請蓋發票章或簽名回傳至公司或截圖給Peter。</p>${withSign?'<p style="margin-top:48px;font-size:1.2em">客戶回簽：＿＿＿＿＿＿＿＿＿＿　　日期：＿＿＿＿＿＿＿＿</p>':''}</div>`}
  $('previewButton').onclick=()=>{if(!validCustomer())return;$('quotePreviewText').innerHTML=quoteHtml();$('quotePreview').hidden=false;$('quotePreview').scrollIntoView({behavior:'smooth',block:'start'})};
- $('downloadButton').onclick=async()=>{if(!validCustomer())return;const price=calc(),deposit=price.equipment+price.installation/2,tail=price.installation/2;const endpoint='https://script.google.com/macros/s/AKfycbxJG_gWhinNqqbCd0uuv8_wPCqUWArjYlLvkk6ZAvNBW4CN3grnVMv7x_WVLQDo34Z4lg/exec';if(endpoint){try{quoteOrderNo=await new Promise((resolve,reject)=>{const cb='quoteCb'+Date.now();window[cb]=d=>{delete window[cb];resolve(d.orderNo)};const q=new URLSearchParams({callback:cb,name:$('customerName').value.trim(),phone:$('customerPhone').value.trim(),unit:state.unit,floor:state.floor,type:config().typeName,tier:tierName(),erv:state.tier==='comfort'?'':selected(DATA.erv,state.erv).name,dehum:state.tier==='full'?selected(DATA.dehum,state.dehum).name:'',equipment:price.equipment,installation:price.installation,total:price.total,deposit,tail});const sc=document.createElement('script');sc.src=endpoint+'?'+q;sc.onerror=reject;document.body.appendChild(sc)});}catch{}}if(!quoteOrderNo){const n=new Date();quoteOrderNo='MDS-'+n.getFullYear()+String(n.getMonth()+1).padStart(2,'0')+String(n.getDate()).padStart(2,'0')+'-'+String(n.getHours()).padStart(2,'0')+String(n.getMinutes()).padStart(2,'0')+String(n.getSeconds()).padStart(2,'0')}$('quotePreviewText').innerHTML=quoteHtml();$('quotePreview').hidden=false;$('copyStatus').textContent='報價單編號 '+quoteOrderNo+'，正在產生報價單圖片…';try{if(!window.html2canvas){await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})}const temp=document.createElement('div');temp.className='a4-quote';temp.style.cssText='position:absolute;left:-9999px;top:0';temp.innerHTML=quoteHtml(true);document.body.appendChild(temp);const canvas=await html2canvas(temp,{scale:1.5,backgroundColor:'#ffffff',width:1120,windowWidth:1400});temp.remove();const png=canvas.toDataURL('image/png');$('quoteImage').src=png;$('quoteDownloadLink').href=png;$('quoteDownloadLink').download='美德市報價單-'+quoteOrderNo+'.png';$('quoteImageWrap').hidden=false;$('quoteImageWrap').scrollIntoView({behavior:'smooth',block:'start'});const a=document.createElement('a');a.href=png;a.download='美德市報價單-'+quoteOrderNo+'.png';document.body.appendChild(a);a.click();a.remove();$('copyStatus').textContent='報價單圖片已產生，編號 '+quoteOrderNo+'。長按下方圖片可儲存到相簿。'}catch(e){$('copyStatus').textContent='圖片產生失敗，請截圖報價單預覽。'}};
+ $('downloadButton').onclick=async()=>{if(!validCustomer())return;if(downloadCount>=1&&!confirm('您已下載過報價單，是否要更改內容重新下載？\n重新下載將產生新編號並留作紀錄，一切以客戶回簽報價單為準。'))return;const price=calc(),deposit=price.equipment+price.installation/2,tail=price.installation/2;const endpoint='https://script.google.com/macros/s/AKfycbxJG_gWhinNqqbCd0uuv8_wPCqUWArjYlLvkk6ZAvNBW4CN3grnVMv7x_WVLQDo34Z4lg/exec';if(endpoint){try{quoteOrderNo=await new Promise((resolve,reject)=>{const cb='quoteCb'+Date.now();window[cb]=d=>{delete window[cb];resolve(d.orderNo)};const q=new URLSearchParams({callback:cb,name:$('customerName').value.trim(),phone:$('customerPhone').value.trim(),unit:state.unit,floor:state.floor,type:config().typeName,tier:tierName(),erv:state.tier==='comfort'?'':selected(DATA.erv,state.erv).name,dehum:state.tier==='full'?selected(DATA.dehum,state.dehum).name:'',equipment:price.equipment,installation:price.installation,total:price.total,deposit,tail});const sc=document.createElement('script');sc.src=endpoint+'?'+q;sc.onerror=reject;document.body.appendChild(sc)});}catch{}}if(!quoteOrderNo){const n=new Date();quoteOrderNo='MDS-'+n.getFullYear()+String(n.getMonth()+1).padStart(2,'0')+String(n.getDate()).padStart(2,'0')+'-'+String(n.getHours()).padStart(2,'0')+String(n.getMinutes()).padStart(2,'0')+String(n.getSeconds()).padStart(2,'0')}downloadCount++;$('quotePreviewText').innerHTML=quoteHtml();$('quotePreview').hidden=false;$('copyStatus').textContent='報價單編號 '+quoteOrderNo+'，正在產生報價單圖片…';try{if(!window.html2canvas){await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})}const temp=document.createElement('div');temp.className='a4-quote';temp.style.cssText='position:absolute;left:-9999px;top:0';temp.innerHTML=quoteHtml(true);document.body.appendChild(temp);const canvas=await html2canvas(temp,{scale:1.5,backgroundColor:'#ffffff',width:1120,windowWidth:1400});temp.remove();const png=canvas.toDataURL('image/png');$('quoteImage').src=png;$('quoteDownloadLink').href=png;$('quoteDownloadLink').download='美德市報價單-'+quoteOrderNo+'.png';$('quoteImageWrap').hidden=false;$('quoteImageWrap').scrollIntoView({behavior:'smooth',block:'start'});const a=document.createElement('a');a.href=png;a.download='美德市報價單-'+quoteOrderNo+'.png';document.body.appendChild(a);a.click();a.remove();$('copyStatus').textContent='報價單圖片已產生，編號 '+quoteOrderNo+'。長按下方圖片可儲存到相簿。'}catch(e){$('copyStatus').textContent='圖片產生失敗，請截圖報價單預覽。'}};
  $('lineButton').onclick=e=>{if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){e.preventDefault();location.href='line://ti/p/@ts520'}};
  function route(){const cases=location.hash==='#cases';document.body.classList.toggle('cases-mode',cases);if(cases)window.scrollTo(0,0)}window.addEventListener('hashchange',route);route();
  renderOptions();render();

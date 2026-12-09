@@ -5,9 +5,11 @@
     "scale": "地上19層・288戶",
     "architect": "李祖原建築師事務所",
     "company": "東昇空調有限公司",
-    "contactName": "曾健瑋 Kevin",
-    "contactPhone": "0989-075-100",
-    "address": "臺北市萬華區萬大路85巷13號"
+    "contactName": "林廉凱（東昇 Peter）",
+    "contactPhone": "0920-570570",
+    "companyPhone": "02-2338-1338",
+    "contactEmail": "peterkai@tonsun.com.tw",
+    "address": "新北市中和區橋和路118號"
   },
   "units": {
     "large": ["A1","A5","A6","A9","B1","B5","B6","B9"],
