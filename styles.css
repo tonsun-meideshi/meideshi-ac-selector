@@ -21,3 +21,6 @@ main{max-width:1180px;margin:28px auto;padding:0 20px 40px}.card{background:#fff
 .confirm-box b{color:var(--orange);font-size:1.08em}
 
 .a4-quote{width:1120px;min-height:1580px;background:#fff;padding:56px 64px;box-sizing:border-box;font-size:21px;line-height:1.5}.a4-quote table{font-size:21px}.a4-quote th,.a4-quote td{padding:10px 14px}
+
+.quote-doc{overflow-x:auto}.quote-doc table{min-width:0;table-layout:fixed}.quote-doc th,.quote-doc td{word-break:break-word}
+@media(max-width:640px){.quote-doc{font-size:14px}.quote-doc th,.quote-doc td{padding:6px}}
