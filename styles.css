@@ -14,7 +14,7 @@ main{max-width:1180px;margin:28px auto;padding:0 20px 40px}.card{background:#fff
 
 #cases{display:none}body.cases-mode .hero,body.cases-mode footer{display:none!important}body.cases-mode main>*{display:none!important}body.cases-mode main>#cases{display:block!important}.back-link{display:inline-block;margin-bottom:18px;color:var(--orange);font-weight:700;text-decoration:none}
 
-.confirm-box{border:2px solid var(--orange);background:#fff7ed;border-radius:14px;padding:14px 18px;margin:0 0 18px;font-weight:700}.quote-preview{border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px;background:#fff}.quote-preview pre{white-space:pre-wrap;font:inherit;line-height:1.7}
+.confirm-box{border:2px solid var(--orange);background:#fff7ed;border-radius:14px;padding:18px 22px;margin:0 0 18px;font-weight:700;font-size:1.5em;line-height:1.7}.quote-preview{border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px;background:#fff}.quote-preview pre{white-space:pre-wrap;font:inherit;line-height:1.7}
 
 .quote-doc{color:#111}.quote-doc h2{text-align:center;letter-spacing:.5em}.quote-doc table{width:100%;border-collapse:collapse;margin:14px 0}.quote-doc th,.quote-doc td{border:1px solid #999;padding:8px;text-align:left}.quote-doc .num{text-align:right}.quote-doc .total{font-weight:800;background:#fff7ed}
 
@@ -29,3 +29,5 @@ main{max-width:1180px;margin:28px auto;padding:0 20px 40px}.card{background:#fff
 .choice .spec{margin-top:6px;font-weight:700;color:#8a5a12}
 
 .equip-photos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.equip-photos figure{margin:0;text-align:center}.equip-photos img{width:100%;height:92px;object-fit:contain;background:transparent}.equip-photos figcaption{font-size:13px;color:var(--muted);margin-top:6px}.total-strip{margin-top:18px;background:#102a3a;color:#fff;border-radius:18px;padding:20px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px}.total-strip small{color:#bcd0dd}.total-strip p{margin:6px 0 0;color:#dbe7ef}.total-strip strong{font-size:38px;white-space:nowrap}@media(max-width:700px){.total-strip{flex-direction:column;align-items:flex-start}.total-strip strong{font-size:32px}}
+
+.confirm-check{width:26px;height:26px;vertical-align:-4px;margin:0 6px 0 14px;accent-color:#111;cursor:pointer}input:disabled{background:#f1ede6;color:#9aa3a8;cursor:not-allowed}
