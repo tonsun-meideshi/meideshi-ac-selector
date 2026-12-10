@@ -1,7 +1,7 @@
 const DATA={
  units:{large:['A1','A5','A6','A9','B1','B5','B6','B9'],small:['A2','A3','A7','A8','B2','B3','B7','B8']},
- pricing:{large2_18:{equipment:{wall:68000,duct:74400},installation:{wall:76000,duct:100500}},large19:{equipment:{wall:70400,duct:77900},installation:{wall:76000,duct:100500}},small:{equipment:{wall:49000,duct:49800},installation:{wall:52500,duct:71400}}},
- upgrades:{good:{large:{equipment:28000,installation:25200},small:{equipment:28000,installation:20200}},full:{equipment:28000,installation:7600}},
+ pricing:{large2_18:{equipment:{wall:66000,duct:73000},installation:{wall:76000,duct:100500}},large19:{equipment:{wall:68500,duct:76000},installation:{wall:76000,duct:100500}},small:{equipment:{wall:46000,duct:48500},installation:{wall:52500,duct:71400}}},
+ upgrades:{good:{large:{equipment:29000,installation:25200},small:{equipment:29000,installation:20200}},full:{equipment:29000,installation:7500}},
  erv:[{id:'hitachi',name:'日立 KPI-152Y',note:'150 m³/h級，與冷氣同品牌，售後窗口單一'},{id:'delta',name:'台達電 VEB150AT3',note:'150風量級，PM2.5直流變頻全熱交換機'}],
  dehum:[{id:'hitachi',name:'日立 RDI-360DX',note:'吊隱型18 L／日，與冷氣同品牌，售後窗口單一'},{id:'panasonic',name:'國際牌 F-YD36LX',note:'吊隱型18 L／日，nanoe™ X＋IoT智慧控制'}]
 };
