@@ -18,7 +18,7 @@ function calc(tier=state.tier){
  const base=DATA.pricing[priceKey()];
  let equipment=base.equipment[state.type],installation=base.installation[state.type];
  if(tier!=='comfort'){const u=DATA.upgrades.good[category()];equipment+=u.equipment;installation+=u.installation}
- if(tier==='full'){equipment+=DATA.upgrades.full.equipment;installation+=state.type==='duct'?7600:DATA.upgrades.full.installation}
+ if(tier==='full'){equipment+=DATA.upgrades.full.equipment;installation+=(category()==='large'&&state.type==='wall')?7500:7600}
  return{equipment,installation,total:equipment+installation};
 }
 function config(){
