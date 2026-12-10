@@ -54,7 +54,7 @@ function render(){
  document.querySelector('[data-price=full]').textContent=money(full.total);
  $('ervField').disabled=state.tier==='comfort';
  $('dehumField').disabled=state.tier!=='full';
- $('outdoorModel').textContent=cfg.outdoor;$('outdoorNote').textContent=cfg.outdoorNote;
+ $('indoorPhoto').src=state.type==='wall'?'ac-wall.jpg':'ac-duct.jpg';$('indoorPhotoCap').textContent='室內機・'+cfg.typeName;$('outdoorModel').textContent=cfg.outdoor;$('outdoorNote').textContent=cfg.outdoorNote;
  $('indoorSummary').textContent=cfg.indoor;$('indoorNote').textContent=cfg.indoorNote;
  $('totalPrice').textContent=money(price.total);
  $('totalNote').textContent=`${state.unit}戶型・${state.floor}F・${tierName()}・${cfg.typeName}；設備 ${money(price.equipment)}＋安裝工程 ${money(price.installation)}`;
