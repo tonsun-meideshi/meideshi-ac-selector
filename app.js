@@ -85,7 +85,7 @@ function render(){
  if(name)lines.push(`姓名：${name}`);if(phone)lines.push(`電話：${phone}`);
  $('summaryText').value=lines.join('\n');
  const ck=k=>`<input type="checkbox" class="confirm-check" data-k="${k}" ${confirmed.has(k)?'checked':''} aria-label="確認${k}">`;
- $('confirmBox').innerHTML=`請再次確認您所選的內容無誤（請逐項勾選）：${ck('unit')}戶別 <b>${state.unit}</b>、${ck('floor')}樓層 <b>${state.floor}F</b>、${ck('type')}室內機型式 <b>${cfg.typeName}</b>、${ck('tier')}方案 <b>${tierName()}</b>。<br>四項全部勾選確認後，再填寫姓名與電話下載報價單。`;
+ $('confirmBox').innerHTML=`請再次確認您所選的內容無誤（請逐項勾選）：<br>${ck('unit')}戶別 <b>${state.unit}</b><br>${ck('floor')}樓層 <b>${state.floor}F</b><br>${ck('type')}室內機型式 <b>${cfg.typeName}</b><br>${ck('tier')}方案 <b>${tierName()}</b><br>四項全部勾選確認後，再填寫姓名與電話下載報價單。`;
  document.querySelectorAll('.confirm-check').forEach(c=>c.onchange=()=>{c.checked?confirmed.add(c.dataset.k):confirmed.delete(c.dataset.k);const ok=confirmed.size===4;$('customerName').disabled=!ok;$('customerPhone').disabled=!ok;if(!ok)clearQuoteKeep();});
  const allOk=confirmed.size===4;$('customerName').disabled=!allOk;$('customerPhone').disabled=!allOk;
 }
