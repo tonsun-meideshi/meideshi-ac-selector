@@ -24,3 +24,6 @@ main{max-width:1180px;margin:28px auto;padding:0 20px 40px}.card{background:#fff
 
 .quote-doc{overflow-x:auto}.quote-doc table{min-width:0;table-layout:fixed}.quote-doc th,.quote-doc td{word-break:break-word}
 @media(max-width:640px){.quote-doc{font-size:14px}.quote-doc th,.quote-doc td{padding:6px}}
+
+.choice-img{width:150px;height:110px;object-fit:contain;background:#fff;border-radius:10px;flex:0 0 auto}.choice .feature{margin-top:6px;line-height:1.55;color:#5c665f}@media(max-width:600px){.choice-img{width:110px;height:86px}}
+.choice .spec{margin-top:6px;font-weight:700;color:#8a5a12}

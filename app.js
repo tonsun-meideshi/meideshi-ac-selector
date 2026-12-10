@@ -2,8 +2,8 @@ const DATA={
  units:{large:['A1','A5','A6','A9','B1','B5','B6','B9'],small:['A2','A3','A7','A8','B2','B3','B7','B8']},
  pricing:{large2_18:{equipment:{wall:66000,duct:73000},installation:{wall:76000,duct:100500}},large19:{equipment:{wall:68500,duct:76000},installation:{wall:76000,duct:100500}},small:{equipment:{wall:46000,duct:48500},installation:{wall:52500,duct:71400}}},
  upgrades:{good:{large:{equipment:29000,installation:25200},small:{equipment:29000,installation:20200}},full:{equipment:29000,installation:7500}},
- erv:[{id:'hitachi',name:'日立 KPI-152Y',note:'150 m³/h級，與冷氣同品牌，售後窗口單一'},{id:'delta',name:'台達電 VEB150AT3',note:'150風量級，PM2.5直流變頻全熱交換機'}],
- dehum:[{id:'hitachi',name:'日立 RDI-360DX',note:'吊隱型18 L／日，與冷氣同品牌，售後窗口單一'},{id:'panasonic',name:'國際牌 F-YD36LX',note:'吊隱型18 L／日，nanoe™ X＋IoT智慧控制'}]
+ erv:[{id:'hitachi',name:'日立 KPI-152Y',img:'erv-hitachi.jpg',note:'150 m³/h級，與冷氣同品牌，售後窗口單一',spec:'規格：150 m³/h級全熱交換機',feature:'優點：與日立冷氣同一品牌，保固與叫修窗口單一；不開窗也能引進新鮮外氣、排出濁氣並回收能量，減少悶味與二氧化碳累積。'},{id:'delta',name:'台達電 VEB150AT3',img:'erv-delta.jpg',note:'150風量級，PM2.5直流變頻全熱交換機',spec:'規格：150風量級、PM2.5直流變頻',feature:'特色：PM2.5 直流變頻全熱交換，換氣同時過濾細懸浮微粒；適合在意室內空氣品質、家有小孩或過敏體質的住戶。'}],
+ dehum:[{id:'hitachi',name:'日立 RDI-360DX',img:'dehum-hitachi.jpg',note:'吊隱型18 L／日，與冷氣同品牌，售後窗口單一',spec:'規格：吊隱型、除濕量18 L／日、276 W、EF 2.72',feature:'優點：吊隱式全室除濕 18 L／日，與冷氣、全熱同為日立，售後單純；天涼或梅雨季不用開冷氣也能控濕，降低霉味與衣物家具受潮。'},{id:'panasonic',name:'國際牌 F-YD36LX',img:'dehum-panasonic.jpg',note:'吊隱型18 L／日，nanoe™ X＋IoT智慧控制',spec:'規格：吊隱型、除濕量18 L／日、276 W、EF 2.72',feature:'特色：吊隱式 18 L／日，具 nanoe™ X 與 IoT 智慧控制，可結合清淨訴求；適合重視空氣清淨與手機控制的住戶。'}]
 };
 const state={unit:'A2',floor:9,type:'wall',tier:'comfort',erv:'hitachi',dehum:'hitachi'};
 let quoteOrderNo='',downloadCount=0;
@@ -18,7 +18,7 @@ function calc(tier=state.tier){
  const base=DATA.pricing[priceKey()];
  let equipment=base.equipment[state.type],installation=base.installation[state.type];
  if(tier!=='comfort'){const u=DATA.upgrades.good[category()];equipment+=u.equipment;installation+=u.installation}
- if(tier==='full'){equipment+=DATA.upgrades.full.equipment;installation+=DATA.upgrades.full.installation}
+ if(tier==='full'){equipment+=DATA.upgrades.full.equipment;installation+=state.type==='duct'?7600:DATA.upgrades.full.installation}
  return{equipment,installation,total:equipment+installation};
 }
 function config(){
@@ -41,8 +41,8 @@ function config(){
 function selected(list,id){return list.find(x=>x.id===id)}
 function tierName(){return{comfort:'舒適宅',good:'好空氣宅',full:'全效健康宅'}[state.tier]}
 function renderOptions(){
- $('ervOptions').innerHTML=DATA.erv.map(x=>`<label class="choice"><input type="radio" name="erv" value="${x.id}" ${state.erv===x.id?'checked':''}><span>${x.name}<small>${x.note}</small></span></label>`).join('');
- $('dehumOptions').innerHTML=DATA.dehum.map(x=>`<label class="choice"><input type="radio" name="dehum" value="${x.id}" ${state.dehum===x.id?'checked':''}><span>${x.name}<small>${x.note}</small></span></label>`).join('');
+ $('ervOptions').innerHTML=DATA.erv.map(x=>`<label class="choice"><input type="radio" name="erv" value="${x.id}" ${state.erv===x.id?'checked':''}><img class="choice-img" src="${x.img}" alt="${x.name}"><span>${x.name}<small>${x.note}</small><small class="spec">${x.spec}</small><small class="feature">${x.feature}</small></span></label>`).join('');
+ $('dehumOptions').innerHTML=DATA.dehum.map(x=>`<label class="choice"><input type="radio" name="dehum" value="${x.id}" ${state.dehum===x.id?'checked':''}><img class="choice-img" src="${x.img}" alt="${x.name}"><span>${x.name}<small>${x.note}</small><small class="spec">${x.spec}</small><small class="feature">${x.feature}</small></span></label>`).join('');
  document.querySelectorAll('input[name=erv]').forEach(e=>e.onchange=()=>{state.erv=e.value;clearQuote();render()});
  document.querySelectorAll('input[name=dehum]').forEach(e=>e.onchange=()=>{state.dehum=e.value;clearQuote();render()});
 }
