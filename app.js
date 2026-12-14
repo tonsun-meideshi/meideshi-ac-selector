@@ -5,7 +5,7 @@ const DATA={
  erv:[{id:'hitachi',name:'日立 KPI-152Y',img:'erv-hitachi.png',note:'150 m³/h級',spec:'規格：150 m³/h級全熱交換機；外觀尺寸 580×808×264 mm（寬×深×高）',feature:'優點：不開窗也能引進新鮮外氣、排出濁氣並回收能量，減少悶味與二氧化碳累積。'}],
  dehum:[{id:'hitachi',name:'日立 RDI-360DX',img:'dehum-hitachi.png',note:'吊隱型18 L／日',spec:'規格：吊隱型、除濕量18 L／日、276 W、EF 2.72；外觀尺寸 690×270×520 mm（寬×高×深）',feature:'優點：吊隱式全室除濕 18 L／日；天涼或梅雨季不用開冷氣也能控濕，降低霉味與衣物家具受潮。'}]
 };
-const state={unit:'A2',floor:9,type:'wall',tier:'comfort',erv:'hitachi',dehum:'hitachi'};
+const state={unit:'A2',floor:9,type:'wall',tier:'full',erv:'hitachi',dehum:'hitachi'};
 let quoteOrderNo='',downloadCount=0;const confirmed=new Set();function clearQuoteKeep(){quoteOrderNo='';const p=document.getElementById('quotePreview');if(p)p.hidden=true;const w=document.getElementById('quoteImageWrap');if(w)w.hidden=true}
 function clearQuote(){confirmed.clear();quoteOrderNo='';const p=document.getElementById('quotePreview');if(p)p.hidden=true;const w=document.getElementById('quoteImageWrap');if(w)w.hidden=true;const img=document.getElementById('quoteImage');if(img)img.removeAttribute('src');const link=document.getElementById('quoteDownloadLink');if(link){link.href='#';link.removeAttribute('download')}const t=document.getElementById('quotePreviewText');if(t)t.innerHTML='';const st=document.getElementById('copyStatus');if(st)st.textContent=''}
 const $=id=>document.getElementById(id);
@@ -50,14 +50,14 @@ function render(){
  const cfg=config(),price=calc(),comfort=calc('comfort'),good=calc('good'),full=calc('full');
  document.querySelectorAll('#tierGrid button').forEach(b=>b.classList.toggle('active',b.dataset.tier===state.tier));
  document.querySelector('[data-price=comfort]').textContent=money(comfort.total);
- document.querySelector('[data-price=good]').textContent=money(good.total);
- document.querySelector('[data-price=full]').textContent=money(full.total);
+ document.querySelector('[data-price=good]').textContent='升級 +'+money(good.total-comfort.total);
+ document.querySelector('[data-price=full]').textContent='再升級 +'+money(full.total-good.total);
  $('ervField').disabled=state.tier==='comfort';
  $('dehumField').disabled=state.tier!=='full';
  $('indoorPhotoTitle').textContent='室內機照片・'+cfg.typeName+'（'+(cfg.rooms.length-1)+'台）';$('indoorPhotos').innerHTML=cfg.rooms.slice(1).map(r=>`<figure><img src="${state.type==='wall'?'ac-wall.png':'ac-duct.png'}" alt="${r.place}室內機"><figcaption>${r.place}<br>${r.model}</figcaption></figure>`).join('');$('outdoorModel').textContent=cfg.outdoor;$('outdoorNote').textContent=cfg.outdoorNote;
  $('indoorSummary').textContent=cfg.indoor;$('indoorNote').textContent=cfg.indoorNote;
  $('totalPrice').textContent=money(price.total);
- $('totalNote').textContent=`${state.unit}戶型・${state.floor}F・${tierName()}・${cfg.typeName}；設備 ${money(price.equipment)}＋安裝工程 ${money(price.installation)}`;
+ $('totalNote').textContent=`${state.unit}戶型・${state.floor}F・${tierName()}・${cfg.typeName}；設備＋安裝一價到位`;
  const goodUp=good.total-comfort.total,fullUp=full.total-good.total;
  const ervVent=cfg.cat==='large'?'4出1迴':'3出1迴';
  $('upgradeLine').textContent=state.tier==='comfort'?`升級好空氣宅加 ${money(goodUp)}（全熱施作：${ervVent}）；再升級全效健康宅再加 ${money(fullUp)}。`:state.tier==='good'?`已含全熱交換升級 ${money(goodUp)}（施作：${ervVent}）；再升級全效健康宅加 ${money(fullUp)}。`:`已含全熱交換升級 ${money(goodUp)}（施作：${ervVent}）＋全室除濕升級 ${money(fullUp)}（施作：1出1迴）。`;
@@ -72,8 +72,7 @@ function render(){
  if(state.tier==='full'){const d=selected(DATA.dehum,state.dehum);rows.push(`<tr><td>${next++}</td><td>全室除濕</td><td>${d.name}</td><td>${d.note}；施作：1出1迴</td><td>1</td><td><span class="tag buy">客戶購置</span> 含於本次報價</td></tr>`)}
  $('equipmentRows').innerHTML=rows.join('');
  $('feeBox').innerHTML=`<div class="fee-row head"><span>費用項目</span><span>金額（新台幣・含稅）</span></div>
- <div class="fee-row"><span>設備費用（${tierName()}）</span><b>${money(price.equipment)}</b></div>
- <div class="fee-row"><span>安裝工程</span><b>${money(price.installation)}</b></div>
+ <div class="fee-row"><span>設備＋安裝（${tierName()}，一價到位）</span><b>${money(price.total)}</b></div>
  <div class="fee-row total"><span>合計（含稅）</span><span>${money(price.total)}</span></div>`;
  const site=cfg.cat==='large'?[['large-door','9F勘查戶別確認'],['large-sidewall','陽台側牆・既有管線位置'],['large-ceiling','客廳天花板現況・既有消防／給水管線']]:[['small-door','9F／55-1戶門・確認勘查戶別'],['small-sidewall','陽台側牆・既有管線位置'],['small-ceiling','客廳天花板現況・既有消防／給水管線']];
  $('siteGrid').innerHTML=site.map(([k,label])=>`<figure><img src="${assets[k]||''}" alt="${label}"><figcaption>${label}</figcaption></figure>`).join('');
