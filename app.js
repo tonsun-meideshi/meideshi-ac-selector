@@ -52,10 +52,12 @@ function renderOptions(){
 function render(){
  const cfg=config(),price=calc(),comfort=calc('comfort'),good=calc('good'),dry=calc('dry'),full=calc('full');
  document.querySelectorAll('#tierGrid button').forEach(b=>b.classList.toggle('active',b.dataset.tier===state.tier));
- document.querySelector('[data-price=comfort]').textContent=money(comfort.total);
- document.querySelector('[data-price=good]').textContent='升級 +'+money(good.total-comfort.total);
- document.querySelector('[data-price=dry]').textContent='升級 +'+money(dry.total-comfort.total);
- document.querySelector('[data-price=full]').textContent='再升級 +'+money(full.total-good.total);
+ const totals={comfort:comfort.total,good:good.total,dry:dry.total,full:full.total};
+ for(const t of ['comfort','good','dry','full']){
+  const el=document.querySelector('[data-price='+t+']'),diff=totals[t]-price.total;
+  if(t===state.tier||t==='comfort'||diff<0)el.textContent=money(totals[t]);
+  else el.textContent=((t==='full'&&(state.tier==='good'||state.tier==='dry'))?'再升級 +':'升級 +')+money(diff);
+ }
  $('ervField').disabled=!hasErv();$('ervField').style.display=hasErv()?'':'none';
  $('dehumField').disabled=!hasDehum();$('dehumField').style.display=hasDehum()?'':'none';
  $('optionGrid').classList.toggle('single',!(hasErv()&&hasDehum()));$('optionGrid').style.display=(hasErv()||hasDehum())?'':'none';
