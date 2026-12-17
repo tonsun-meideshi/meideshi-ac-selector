@@ -45,6 +45,9 @@ main{max-width:1180px;margin:28px auto;padding:0 20px 40px}.card{background:#fff
 @media(max-width:520px){.tier-grid{gap:10px}.tier-grid button{padding:16px}.tier-grid strong{font-size:22px}.tier-grid span{font-size:14px}.tier-grid b{font-size:18px}.heart-corner{top:6px;right:8px}.heart-corner svg{width:26px;height:26px}}
 
 .tier-grid button{position:relative}
-.thumb-pop{display:none;position:absolute;right:10px;bottom:44px;font-size:44px;line-height:1;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.tier-grid .thumb-pop{display:none;position:absolute;right:10px;bottom:44px;font-size:44px;line-height:1;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
 .tier-grid button.active .thumb-pop{display:block;animation:thumbPop .6s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes thumbPop{0%{transform:scale(0) rotate(-30deg);opacity:0}60%{transform:scale(1.35) rotate(8deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+
+.tier-grid b{white-space:nowrap;font-size:21px}.tier-grid small{min-height:2.4em;display:flex;align-items:flex-end}
+@media(max-width:900px){.tier-grid b{font-size:19px}}

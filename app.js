@@ -55,8 +55,9 @@ function render(){
  const totals={comfort:comfort.total,good:good.total,dry:dry.total,full:full.total};
  for(const t of ['comfort','good','dry','full']){
   const el=document.querySelector('[data-price='+t+']'),diff=totals[t]-price.total;
-  if(t===state.tier||t==='comfort'||diff<0)el.textContent=money(totals[t]);
-  else el.textContent=((t==='full'&&(state.tier==='good'||state.tier==='dry'))?'再升級 +':'升級 +')+money(diff);
+  const isUpgrade=(state.tier==='comfort'&&t!=='comfort')||((state.tier==='good'||state.tier==='dry')&&t==='full');
+  if(!isUpgrade)el.textContent=money(totals[t]);
+  else el.textContent=((state.tier==='good'||state.tier==='dry')?'再升級 +':'升級 +')+money(diff);
  }
  $('ervField').disabled=!hasErv();$('ervField').style.display=hasErv()?'':'none';
  $('dehumField').disabled=!hasDehum();$('dehumField').style.display=hasDehum()?'':'none';
