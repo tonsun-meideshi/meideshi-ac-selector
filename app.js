@@ -18,9 +18,10 @@ function calc(tier=state.tier){
  const base=DATA.pricing[priceKey()];
  let equipment=base.equipment[state.type],installation=base.installation[state.type];
  if(tier==='good'||tier==='full'){const u=DATA.upgrades.good[category()];equipment+=u.equipment;installation+=u.installation}
- if(tier==='dry'){equipment+=DATA.upgrades.dry.equipment;installation+=DATA.upgrades.dry.installation}
+ if(tier==='dry'){equipment+=DATA.upgrades.dry.equipment;installation+=(category()==='large'&&state.type==='wall')?7500:7600}
  if(tier==='full'){equipment+=DATA.upgrades.full.equipment;installation+=(category()==='large'&&state.type==='wall')?7500:7600}
- return{equipment,installation,total:equipment+installation};
+ const discount=tier==='good'||tier==='dry'?2000:tier==='full'?6000:0;equipment-=discount;
+ return{equipment,installation,discount,total:equipment+installation};
 }
 function config(){
  const cat=category(),prefix=state.type==='wall'?'RAS':'RAD',suffix=state.type==='wall'?'YSP1':'NJP1',typeName=state.type==='wall'?'壁掛式':'吊隱式';const model=n=>`${prefix}-${n}${suffix}`;
