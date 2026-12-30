@@ -1,6 +1,6 @@
 const DATA={
  units:{large:['A1','A5','A6','A9','B1','B5','B6','B9'],small:['A2','A3','A7','A8','B2','B3','B7','B8']},
- pricing:{large2_18:{equipment:{wall:66000,duct:76500},installation:{wall:77500,duct:102500}},large19:{equipment:{wall:68500,duct:79500},installation:{wall:77500,duct:102500}},small:{equipment:{wall:46000,duct:49000},installation:{wall:53500,duct:72800}}},
+ pricing:{large2_18:{equipment:{wall:66000,duct:76500},installation:{wall:77500,duct:102500}},large19:{equipment:{wall:68500,duct:79500},installation:{wall:77500,duct:102500}},small:{equipment:{wall:46000,duct:49000},installation:{wall:53600,duct:72800}}},
  upgrades:{good:{large:{equipment:29000,installation:25700},small:{equipment:29000,installation:20600}},dry:{equipment:28000,installation:7800},full:{equipment:28000,installation:7700}},
  erv:[{id:'hitachi',name:'日立 KPI-152Y',img:'erv-hitachi.png',note:'150 m³/h級',spec:'規格：150 m³/h級全熱交換機；外觀尺寸 580×808×264 mm（寬×深×高）',feature:'優點：不開窗也能引進新鮮外氣、排出濁氣並回收能量，減少悶味與二氧化碳累積。'}],
  dehum:[{id:'hitachi',name:'日立 RDI-360DX',img:'dehum-hitachi.png',note:'吊隱型18 L／日',spec:'規格：吊隱型、除濕量18 L／日、276 W、EF 2.72；外觀尺寸 690×270×520 mm（寬×高×深）',feature:'優點：吊隱式全室除濕 18 L／日；天涼或梅雨季不用開冷氣也能控濕，降低霉味與衣物家具受潮。'}]
@@ -18,8 +18,8 @@ function calc(tier=state.tier){
  const base=DATA.pricing[priceKey()];
  let equipment=base.equipment[state.type],installation=base.installation[state.type];
  if(tier==='good'||tier==='full'){const u=DATA.upgrades.good[category()];equipment+=u.equipment;installation+=u.installation}
- if(tier==='dry'){equipment+=DATA.upgrades.dry.equipment;installation+=(category()==='large'&&state.type==='wall')?7500:7600}
- if(tier==='full'){equipment+=DATA.upgrades.full.equipment;installation+=(category()==='large'&&state.type==='wall')?7500:7600}
+ if(tier==='dry'){equipment+=DATA.upgrades.dry.equipment;installation+=(category()==='large'&&state.type==='wall')?7700:7800}
+ if(tier==='full'){equipment+=DATA.upgrades.full.equipment;installation+=(category()==='large'&&state.type==='wall')?7700:7800}
  const discount=tier==='good'||tier==='dry'?2000:tier==='full'?6000:0;equipment-=discount;
  return{equipment,installation,discount,total:equipment+installation};
 }
