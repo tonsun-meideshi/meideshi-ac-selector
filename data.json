@@ -36,8 +36,8 @@
   "pricing": {
     "large2_18": {
       "equipment": {
-        "wall": 68000,
-        "duct": 74400
+        "wall": 66000,
+        "duct": 76500
       },
       "installation": {
         "wall": 76000,
@@ -46,8 +46,8 @@
     },
     "large19": {
       "equipment": {
-        "wall": 70400,
-        "duct": 77900
+        "wall": 68500,
+        "duct": 79500
       },
       "installation": {
         "wall": 76000,
@@ -56,8 +56,8 @@
     },
     "small": {
       "equipment": {
-        "wall": 49000,
-        "duct": 49800
+        "wall": 46000,
+        "duct": 49000
       },
       "installation": {
         "wall": 52500,
