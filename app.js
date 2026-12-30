@@ -69,7 +69,7 @@ function render(){
  $('totalNote').textContent=`${state.unit}戶型・${state.floor}F・${tierName()}・${cfg.typeName}；設備＋安裝一價到位`;
  const goodUp=good.total-comfort.total,dryUp=dry.total-comfort.total,fullUp=full.total-good.total;
  const ervVent=cfg.cat==='large'?'4出1迴':'3出1迴';
- $('upgradeLine').textContent=state.tier==='comfort'?`升級好空氣宅加 ${money(goodUp)}（全熱施作：${ervVent}）；或升級乾爽宅加 ${money(dryUp)}（全室除濕施作：1出1迴，除濕不換氣）；全效健康宅溫度、換氣、濕度一次到位。`:state.tier==='good'?`已含全熱交換升級 ${money(goodUp)}（施作：${ervVent}）；再升級全效健康宅只需加 ${money(fullUp)}。`:state.tier==='dry'?`已含全室除濕升級 ${money(dryUp)}（施作：1出1迴；除濕不換氣，不含全熱交換）；再升級全效健康宅只需加 ${money(full.total-dry.total)}。`:`已含全熱交換升級 ${money(goodUp)}（施作：${ervVent}）＋全室除濕升級 ${money(fullUp)}（施作：1出1迴）。`;
+ $('upgradeLine').textContent=state.tier==='comfort'?`升級好空氣宅加 ${money(goodUp)}（全熱施作：${ervVent}）；或升級乾爽宅加 ${money(dryUp)}（全室除濕施作：1出1迴，除濕不換氣）；全效健康宅溫度、換氣、濕度一次到位，就可以享有全效健康的幸福。`:state.tier==='good'?`已含全熱交換升級 ${money(goodUp)}（施作：${ervVent}）；只要加 ${money(fullUp)}，就可以享有全效健康的幸福。`:state.tier==='dry'?`已含全室除濕升級 ${money(dryUp)}（施作：1出1迴；除濕不換氣，不含全熱交換）；只要加 ${money(full.total-dry.total)}，就可以享有全效健康的幸福。`:`已含全熱交換升級 ${money(goodUp)}（施作：${ervVent}）＋全室除濕升級 ${money(fullUp)}（施作：1出1迴）。`;
  $('cadImage').src=assets['cad-'+state.unit]||'';
  $('cadCaption').textContent=`${state.unit}戶型配置平面圖`;
  $('legend').innerHTML=cfg.rooms.map(r=>`<li><i>${r.n}</i><div><b>${r.place}｜${r.model}${r.n?'（'+r.cap+'）':''}</b><small>${r.note}</small></div></li>`).join('');
