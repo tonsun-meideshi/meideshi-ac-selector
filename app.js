@@ -56,10 +56,10 @@ function render(){
  const totals={comfort:comfort.total,good:good.total,dry:dry.total,full:full.total};
  for(const t of ['comfort','good','dry','full']){
   const el=document.querySelector('[data-price='+t+']'),diff=totals[t]-price.total;
-  const isUpgrade=(state.tier==='comfort'&&t!=='comfort')||((state.tier==='good'||state.tier==='dry')&&t==='full');
+  const isUpgrade=t!=='comfort'&&t!==state.tier;
   const disc=t==='good'||t==='dry'?2000:t==='full'?6000:0;
   if(!isUpgrade)el.innerHTML=disc?'<s style="color:#999;font-size:.75em">'+money(totals[t]+disc)+'</s><br>'+money(totals[t]):money(totals[t]);
-  else el.textContent=((state.tier==='good'||state.tier==='dry')?'再升級 +':'升級 +')+money(diff);
+  else el.textContent=((state.tier==='good'||state.tier==='dry')&&t==='full'?'再升級 +':'升級 +')+money(t==='full'?diff:totals[t]-totals.comfort);
  }
  $('ervField').disabled=!hasErv();$('ervField').style.display=hasErv()?'':'none';
  $('dehumField').disabled=!hasDehum();$('dehumField').style.display=hasDehum()?'':'none';
