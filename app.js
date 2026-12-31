@@ -18,8 +18,8 @@ function calc(tier=state.tier){
  const base=DATA.pricing[priceKey()];
  let equipment=base.equipment[state.type],installation=base.installation[state.type];
  if(tier==='good'||tier==='full'){const u=DATA.upgrades.good[category()];equipment+=u.equipment;installation+=u.installation}
- if(tier==='dry'){equipment+=DATA.upgrades.dry.equipment;installation+=(category()==='large'&&state.type==='wall')?7700:7800}
- if(tier==='full'){equipment+=DATA.upgrades.full.equipment;installation+=(category()==='large'&&state.type==='wall')?7700:7800}
+ if(tier==='dry'){equipment+=DATA.upgrades.dry.equipment;installation+=state.type==='wall'?7700:7800}
+ if(tier==='full'){equipment+=DATA.upgrades.full.equipment;installation+=state.type==='wall'?7700:7800}
  const discount=tier==='good'||tier==='dry'?2000:tier==='full'?6000:0;equipment-=discount;
  return{equipment,installation,discount,total:equipment+installation};
 }
@@ -57,7 +57,8 @@ function render(){
  for(const t of ['comfort','good','dry','full']){
   const el=document.querySelector('[data-price='+t+']'),diff=totals[t]-price.total;
   const isUpgrade=(state.tier==='comfort'&&t!=='comfort')||((state.tier==='good'||state.tier==='dry')&&t==='full');
-  if(!isUpgrade)el.textContent=money(totals[t]);
+  const disc=t==='good'||t==='dry'?2000:t==='full'?6000:0;
+  if(!isUpgrade)el.innerHTML=disc?'<s style="color:#999;font-size:.75em">'+money(totals[t]+disc)+'</s><br>'+money(totals[t]):money(totals[t]);
   else el.textContent=((state.tier==='good'||state.tier==='dry')?'再升級 +':'升級 +')+money(diff);
  }
  $('ervField').disabled=!hasErv();$('ervField').style.display=hasErv()?'':'none';
